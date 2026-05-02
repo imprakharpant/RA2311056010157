@@ -66,3 +66,67 @@ Future improvements can include:
 - dynamic weight configuration
 - pagination for large notification streams
 - persistent storage integration
+
+# Stage 2
+
+## Frontend Implementation
+
+Stage 2 extends the notification system by implementing a responsive frontend interface using React and Vite.
+
+The frontend application was built inside the `notification_app_fe` folder and runs on `http://localhost:5173`.
+
+## Features Implemented
+
+### 1. Notifications Dashboard
+A clean dashboard UI was created to display notifications in two sections:
+- Priority Inbox
+- All Notifications
+
+### 2. Priority Inbox
+The Priority Inbox displays the top 5 highest priority notifications.
+
+Priority is calculated using:
+- Placement = 3
+- Result = 2
+- Event = 1
+
+If two notifications have the same priority, the latest notification is ranked first based on timestamp.
+
+### 3. All Notifications List
+All notifications fetched from the API are displayed in a separate list below the priority section.
+
+### 4. Filtering
+A dropdown filter is provided to filter notifications by:
+- All
+- Placement
+- Result
+- Event
+
+### 5. Read / Unread Toggle
+Each notification can be marked as Read or Unread using a toggle button.
+Read state is managed in frontend state.
+
+### 6. Responsive UI
+The frontend is fully responsive:
+- Desktop view uses grid layout
+- Mobile view collapses cards into single-column layout
+
+### 7. API Integration
+Notifications are fetched from:
+
+http://20.207.122.201/evaluation-service/notifications
+
+Authorization is handled using Bearer token in request headers.
+
+## Tech Stack
+- React
+- Vite
+- CSS
+- Fetch API
+
+## Notes
+The frontend was designed with focus on:
+- clean layout
+- usability
+- responsiveness
+- clear prioritization of important notifications
